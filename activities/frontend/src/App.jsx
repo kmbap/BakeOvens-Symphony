@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./App.css";
+import Login from "./pages/Login";
 
 function App() {
   const [formData, setFormData] = useState();
@@ -26,7 +27,9 @@ function App() {
 
   return (
     <>
-      <h1>Login Page</h1>
+      <Login />
+
+      {/* <h1>Login Page</h1>
       <div>
         <form onSubmit={handleSubmit}>
           <label for="username">Username: </label>
@@ -37,7 +40,7 @@ function App() {
           <br />
           <button type="submit">Login</button>
         </form>
-      </div>
+      </div> */}
     </>
   );
 }
