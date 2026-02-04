@@ -20,7 +20,9 @@ export const login = async (req, res) => {
   try {
     const { email, password } = req.body;
     const user = await User.findOne({ email });
-    if (user && (await bcrypt.comparePassword(password, user.password))) {
+
+    const isMatched = await bcrypt.compare(password, user.password);
+    if (user && isMatched) {
       const token = jwt.sign(
         {
           id: user._id,
@@ -31,7 +33,12 @@ export const login = async (req, res) => {
         { expiresIn: "1d" },
       );
 
-      res.status(200).json({ _id: user._id, username: user.username, token });
+      res.status(200).json({
+        message: "User successfully logged in!",
+        _id: user._id,
+        username: user.username,
+        token,
+      });
     } else
       return res.status(401).json({ message: "Invalid email or password!" });
   } catch (error) {

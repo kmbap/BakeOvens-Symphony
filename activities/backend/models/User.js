@@ -28,10 +28,10 @@ const userSchema = new mongoose.Schema(
   },
 );
 
-// middleaware = intercepts before data processing
+// middleware = intercepts before data processing
 userSchema.pre("save", async function (next) {
-  if (this.isModified("password")) return next();
-  this.password = bcrypt.hash(this.password, 10);
+  if (!this.isModified("password")) return next();
+  this.password = await bcrypt.hash(this.password, 10);
 });
 
 export default mongoose.model("User", userSchema);
