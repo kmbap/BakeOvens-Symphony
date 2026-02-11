@@ -62,7 +62,7 @@ export const authService = {
 
   getCurrentUser() {
     const userStr = localStorage.getItem("user");
-    return userStr ? JSON.stringify(user) : null;
+    return userStr ? JSON.stringify(userStr) : null;
   },
 
   getToken() {
