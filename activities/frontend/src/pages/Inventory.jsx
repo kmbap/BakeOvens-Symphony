@@ -35,7 +35,7 @@ export default function Inventory() {
           label="Name"
           type="text"
           name="name"
-          value={formData.name}
+          value={formData.name ?? ""}
           onChange={handleChange}
           error={errors.name}
           placeholder="Enter product name"
@@ -45,7 +45,7 @@ export default function Inventory() {
           label="Slug"
           type="text"
           name="slug"
-          value={formData.slug}
+          value={formData.slug ?? ""}
           onChange={handleChange}
           error={errors.slug}
           disabled
@@ -65,7 +65,7 @@ export default function Inventory() {
           label="Price"
           type="number"
           name="price"
-          value={formData.price}
+          value={formData.price ?? ""}
           onChange={handleChange}
           error={errors.price}
           required
