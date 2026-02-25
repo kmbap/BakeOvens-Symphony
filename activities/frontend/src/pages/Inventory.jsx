@@ -1,15 +1,20 @@
-import { useState } from "react";
+import { use, useState } from "react";
 import Card from "../components/Card";
 import Input from "../components/Input";
 import TextArea from "../components/TextArea";
 import Button from "../components/Button";
 import { inventoryService } from "../services/inventoryService";
 import "./Login.css";
+import { useAuth } from "../contexts/AuthContext";
+import { useNavigate } from "react-router-dom";
 
 export default function Inventory() {
   const [formData, setFormData] = useState({});
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState();
+
+  const { user } = useAuth();
+  const navigate = useNavigate();
 
   const handleChange = (e) => {
     // element
@@ -27,6 +32,20 @@ export default function Inventory() {
       setErrors({ message: error.message });
     }
   };
+
+  useEffect(() => {
+    console.log();
+    if (!user) {
+      navigate("/login");
+    }
+    return () => {
+      console.log(["formData", formData]);
+    }; // unmounting
+  }, []); //mounting
+
+  useEffect(() => {
+    console.log(["formData", formData]);
+  }, ["—"]); //updating
 
   return (
     <Card title="Create Product">
