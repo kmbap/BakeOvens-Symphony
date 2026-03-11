@@ -1,12 +1,16 @@
 import React from "react";
-import Header from "../components/Header";
+import Header from "../components/landing/Header";
+import Hero from "../components/landing/Hero";
+import Features from "../components/landing/Features";
+import Footer from "../components/landing/Footer";
 
 export default function Landing() {
   return (
     <div>
       <Header />
-      <h1>Welcome to the CS221-1 Activity App</h1>
-      <p>This is the landing page for the CS221-1 Activity App.</p>
+      <Hero />
+      <Features />
+      <Footer />
     </div>
   );
 }

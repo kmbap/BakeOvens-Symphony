@@ -1,5 +1,5 @@
 import React from "react";
-import Button from "./Button";
+import Button from "../Button";
 import "./Header.css";
 
 export default function Header() {
@@ -8,7 +8,7 @@ export default function Header() {
       <header className="landing-header">
         <div className="header-container">
           <div className="logo">
-            <h2>CS221-1 Activity App</h2>
+            <h2>My App</h2>
           </div>
           <nav className="navigation">
             <a href="/">Home</a>
