@@ -1,12 +1,9 @@
 /* ── Hero Section ── */
 
 .hero {
-  background: linear-gradient(
-    135deg,
-    var(--primary-blue) 0%,
-    var(--secondary-green) 100%
-  );
-
+  background-image:
+    linear-gradient(rgba(141, 137, 133, 0.75), rgba(141, 137, 133, 0.75)),
+    url("https://images.ctfassets.net/rric2f17v78a/1ql70crfzaiw9nFd58CZ7p/04652a19ab2fe5a5370d92c7957eb016/open-a-bakery-header.jpg");
   min-height: 82vh;
   display: flex;
   align-items: center;
@@ -27,6 +24,13 @@
   margin: 0 0 1.25rem;
   line-height: 1.1;
   letter-spacing: -0.02em;
+}
+
+.hero-cursive {
+  font-family: "Sour Gummy", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
 }
 
 .hero-accent {
@@ -65,14 +69,13 @@
 
 .cta-primary {
   background-color: white;
-  color: var(--primary-blue);
+  color: var(--primary-brown);
 }
 
 .cta-primary:hover {
-  background-color: #f0f9ff;
-  color: var(--hover-blue);
+  color: var(--hover-brown);
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.15);
   text-decoration: none;
 }
 

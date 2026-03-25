@@ -1,0 +1,78 @@
+.cart-summary {
+  background-color: #f9f9f9;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid var(--border-gray);
+}
+
+.summary-title {
+  font-size: 20px;
+  margin: 0 0 20px 0;
+  color: var(--primary-blue);
+  border-bottom: 1px solid var(--border-gray);
+  padding-bottom: 10px;
+  font-family: "Sour Gummy", sans-serif;
+}
+
+.summary-details {
+  margin-bottom: 20px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  font-size: 14px;
+  color: var(--secondary-blue);
+}
+
+.summary-row.total {
+  border-top: 2px solid var(--border-gray);
+  margin-top: 10px;
+  padding-top: 15px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary-blue);
+}
+
+.checkout-btn {
+  width: 100%;
+  padding: 14px;
+  background-color: var(--primary-brown);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 10px;
+  transition: background-color 0.3s;
+}
+
+.checkout-btn:hover:not(:disabled) {
+  background-color: var(--hover-brown);
+}
+
+.checkout-btn:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.continue-shopping-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: transparent;
+  color: var(--primary-brown);
+  border: 2px solid var(--primary-brown);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.continue-shopping-btn:hover {
+  color: var(--secondary-brown);
+  border: 2px solid var(--light-alternative);
+  background-color: transparent;
+}

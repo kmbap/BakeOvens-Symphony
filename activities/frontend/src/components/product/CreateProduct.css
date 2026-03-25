@@ -1,0 +1,50 @@
+.create-form {
+  display: flex;
+  flex-direction: column;
+  margin: 1rem 2rem;
+}
+
+.field-group {
+  display: flex;
+  gap: 10px;
+}
+
+.field-group .form-group {
+  flex: 1;
+  margin-bottom: 1.25rem;
+}
+
+.field-group .form-group label {
+  display: block;
+  color: var(--text-dark);
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.input-group {
+  margin: 0 0 1rem;
+}
+
+.description {
+  width: 100%;
+  font-family: "Funnel Sans", sans-serif;
+  padding: 0.75rem;
+  font-size: 16.5px;
+}
+
+.combo-box {
+  width: 100%;
+}
+
+.auth-link {
+  text-align: center;
+  margin-top: 1.5rem;
+  color: var(--text-light);
+  font-size: 0.95rem;
+}
+
+.auth-link a {
+  color: var(--primary-blue);
+  font-weight: 600;
+}

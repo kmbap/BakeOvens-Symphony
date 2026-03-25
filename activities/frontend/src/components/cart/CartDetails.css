@@ -1,0 +1,77 @@
+.cart-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  min-height: 75vh;
+}
+
+.cart-page-title {
+  margin: 0 0 30px 0;
+  color: var(--primary-brown);
+  font-family: "Sour Gummy", sans-serif;
+}
+
+.cart-empty {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.cart-empty p {
+  font-size: 18px;
+  color: var(--secondary-brown);
+  margin-bottom: 20px;
+}
+
+.continue-shopping-link {
+  display: inline-block;
+  padding: 12px 30px;
+  background-color: var(--primary-brown);
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+
+.continue-shopping-link:hover {
+  background-color: var(--hover-brown);
+  color: white;
+}
+
+.cart-content {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 30px;
+}
+
+.cart-items {
+  background-color: white;
+  border: 1px solid var(--border-gray);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.items-title {
+  font-size: 18px;
+  margin: 0;
+  padding: 15px 20px;
+  background-color: #f9f9f9;
+  border-bottom: 1px solid var(--border-gray);
+}
+
+.cart-sidebar {
+  position: sticky;
+  top: 20px;
+  height: fit-content;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .cart-content {
+    grid-template-columns: 1fr;
+  }
+
+  .cart-sidebar {
+    position: static;
+  }
+}

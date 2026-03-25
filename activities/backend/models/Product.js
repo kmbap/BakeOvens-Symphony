@@ -8,9 +8,8 @@ const productSchema = new mongoose.Schema(
     },
     slug: {
       type: String,
-      unique: true,
       lowercase: true,
-    }, // e.g., “lucky-me-pancit-canton”
+    }, // e.g., "laptop-pro"
     description: {
       type: String,
     },
@@ -19,10 +18,40 @@ const productSchema = new mongoose.Schema(
       required: true,
       min: 0,
     },
+    image: {
+      type: String,
+    },
+    category: {
+      type: String,
+    },
+    status: {
+      type: String,
+      enum: ["Active", "Inactive", "Draft"],
+      default: "Active",
+    },
+    stock: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+    isFeatured: {
+      type: Boolean,
+      default: false,
+    },
   },
   {
-    timestamps: true,
+    timestamps: true, // Automatically adds createdAt and updatedAt
   },
 );
+
+// PRE-SAVE MIDDLEWARE: Auto-generate slug from name
+// This runs before saving a product to the database
+productSchema.pre("save", function () {
+  // Only generate slug if it doesn't exist and name exists
+  if (this.isModified("name") && !this.slug) {
+    // Convert name to lowercase, replace spaces with hyphens
+    this.slug = this.name.toLowerCase().replace(/\s+/g, "-");
+  }
+});
 
 export default mongoose.model("Product", productSchema);

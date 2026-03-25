@@ -10,18 +10,16 @@
 .header-container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 1rem 2rem;
+  padding: 0 2rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 2rem;
 }
 
-.logo h2 {
-  margin: 0;
-  color: var(--primary-blue);
-  font-size: 1.75rem;
-  font-weight: 700;
+.logo img {
+  height: 6vh;
+  width: auto;
 }
 
 .navigation {
@@ -31,19 +29,71 @@
 }
 
 .navigation a {
-  color: var(--text-dark);
+  color: var(--text-brown-light);
   font-weight: 500;
   transition: color 0.3s ease;
   text-decoration: none;
 }
 
 .navigation a:hover {
-  color: var(--primary-blue);
+  color: var(--primary-brown);
+  border-bottom: 2px solid var(--primary-brown);
   text-decoration: none;
 }
 
+.trailing-section,
+.leading-section {
+  display: flex;
+  align-items: center; /* Vertically centers icons and buttons */
+  gap: 1rem;
+}
+
+.ordering-section,
 .auth-section {
   display: flex;
-  gap: 1rem;
   align-items: center;
+}
+
+.ordering-section svg {
+  height: 30px;
+  width: 30px;
+  fill: var(--secondary-brown);
+  margin: 0.5rem 0.75rem;
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.ordering-section a:hover svg {
+  transform: scale(1.1);
+  fill: var(--primary-brown);
+}
+
+.user-name {
+  font-family: "Sour Gummy", sans-serif;
+  font-size: large;
+  color: var(--secondary-brown);
+}
+
+/* Cart Badge Styles */
+.cart {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -5px;
+  right: 0;
+  background-color: var(--primary-brown);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
 }

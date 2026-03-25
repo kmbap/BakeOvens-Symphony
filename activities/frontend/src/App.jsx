@@ -1,20 +1,24 @@
-import { useState } from "react";
 import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Login from "./pages/Login";
-import Inventory from "./pages/Inventory";
+import Products from "./pages/Products";
+import Orders from "./pages/Orders";
 import { AuthProvider } from "./contexts/AuthContext";
+import { CartProvider } from "./contexts/CartContext";
 import Landing from "./pages/Landing";
+import Cart from "./pages/Cart";
 
 function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
-        <Routes>
-          <Route path="/" element={<Landing />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/inventory" element={<Inventory />} />
-        </Routes>
+        <CartProvider>
+          <Routes>
+            <Route path="/" element={<Landing />} />
+            <Route path="/products" element={<Products />} />
+            <Route path="/cart" element={<Cart />} />
+            <Route path="/order" element={<Orders />} />
+          </Routes>
+        </CartProvider>
       </AuthProvider>
     </BrowserRouter>
   );

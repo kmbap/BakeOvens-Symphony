@@ -1,16 +1,24 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { useAuth } from "../../contexts/AuthContext";
 
 import Card from "../Card";
 import Input from "../Input";
 import Button from "../Button";
 import "./RegisterComponent.css";
+import LoginComponent from "./LoginComponent";
 
 export default function RegisterComponent() {
   const [formData, setFormData] = useState({});
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState();
   const { register } = useAuth();
+
+  // State to track which form to show (true = register, false = login)
+  const [showLogin, setShowLogin] = useState(false);
+
+  // Function to switch to register form
+  const switchToLogin = () => setShowLogin(true);
 
   const handleChange = (e) => {
     // element
@@ -22,12 +30,18 @@ export default function RegisterComponent() {
     e.preventDefault();
 
     try {
-      await login(formData);
-      alert("Successfully registered!");
+      await register(formData);
+      alert("Successfully registered! Proceed to log in.");
+      switchToLogin();
     } catch (error) {
       setErrors({ message: error.message });
+      alert(error.message);
     }
   };
+
+  if (showLogin) {
+    return <LoginComponent />;
+  }
 
   return (
     <Card title="Create an Account">
@@ -67,7 +81,10 @@ export default function RegisterComponent() {
           Register
         </Button>
 
-        <p className="auth-link">Already have an account? Log in here!</p>
+        <p className="auth-link">
+          Already have an account?{" "}
+          <Link onClick={switchToLogin}>Log in here!</Link>
+        </p>
       </form>
     </Card>
   );

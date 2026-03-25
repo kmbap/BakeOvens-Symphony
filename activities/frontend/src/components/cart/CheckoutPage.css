@@ -1,0 +1,116 @@
+.checkout-form {
+  margin: 1rem 2rem;
+  display: grid;
+  grid-template-columns: 300px 350px;
+  gap: 30px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary-blue);
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border-gray);
+  border-radius: 4px;
+  font-size: 14px;
+  box-sizing: border-box;
+  font-family: "Funnel Sans", sans-serif;
+  color: var(--secondary-blue);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary-brown);
+}
+
+.payment-method {
+  padding: 12px;
+  border: 1px solid var(--border-gray);
+  border-radius: 4px;
+  font-size: 14px;
+  font-family: "Funnel Sans", sans-serif;
+  cursor: pointer;
+}
+
+.order-summary {
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.summary-title {
+  font-size: 18px;
+  margin: 0 0 15px 0;
+  color: var(--primary-blue);
+}
+
+.summary-items {
+  margin-bottom: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--border-gray);
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 14px;
+  color: var(--secondary-blue);
+}
+
+.summary-totals {
+  padding-top: 10px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 14px;
+  color: var(--secondary-blue);
+}
+
+.summary-row.total {
+  border-top: 1.5px solid var(--border-gray);
+  margin-top: 10px;
+  padding-top: 15px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary-blue);
+}
+
+.place-order-btn {
+  width: 100%;
+  padding: 16px;
+  margin-top: 1rem;
+  background-color: var(--primary-brown);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-family: "Sour Gummy", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.place-order-btn:hover:not(:disabled) {
+  background-color: var(--hover-brown);
+}
+
+.place-order-btn:disabled {
+  background-color: var(--secondary-blue);
+  cursor: not-allowed;
+}

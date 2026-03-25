@@ -1,16 +1,103 @@
-# React + Vite
+# BakeOven's Symphony - Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + Vite frontend application for the BakeOven's Symphony bakery management system.
 
-Currently, two official plugins are available:
+## Prerequisites
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Node.js (v18 or higher)
+- npm or yarn
 
-## React Compiler
+## Installation
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+1. Navigate to the frontend directory:
 
-## Expanding the ESLint configuration
+```bash
+cd activities/frontend
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+2. Install dependencies:
+
+```bash
+npm install
+```
+
+## Configuration
+
+### Environment Variables
+
+Create a `.env` file in the `activities/frontend` directory:
+
+```env
+VITE_API_URL=http://localhost:3000/api
+```
+
+### API Connection
+
+The frontend communicates with the backend API at `http://localhost:3000/api` by default. Ensure the backend server is running before starting the frontend.
+
+## Development
+
+### Running the Development Server
+
+```bash
+npm run dev
+```
+
+This starts the Vite development server. Open http://localhost:5173 in your browser to view the application.
+
+### Building for Production
+
+```bash
+npm run build
+```
+
+The production build will be generated in the `dist` folder.
+
+### Preview Production Build
+
+```bash
+npm run preview
+```
+
+## Linting
+
+Run ESLint to check for code quality issues:
+
+```bash
+npm run lint
+```
+
+## Project Structure
+
+```
+src/
+├── assets/           # Static assets (images, fonts)
+├── components/       # Reusable React components
+│   ├── auth/        # Authentication components
+│   ├── cart/        # Shopping cart components
+│   ├── landing/     # Landing page components
+│   ├── product/     # Product-related components
+│   └── *.jsx        # Shared UI components
+├── contexts/        # React contexts (Auth, Cart, Product)
+├── pages/           # Page-level components
+├── services/        # API service functions
+├── App.jsx          # Main App component
+└── main.jsx         # Entry point
+```
+
+## Features
+
+- User authentication (login/register)
+- Product browsing with categories
+- Shopping cart functionality
+- Admin inventory management
+- Featured products and collections
+- Order management
+
+## Technologies
+
+- React 19
+- Vite
+- React Router DOM
+- React Context API
+- CSS Variables for theming

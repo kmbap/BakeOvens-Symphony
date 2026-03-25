@@ -1,7 +1,7 @@
 /* ── Footer ── */
 
 .landing-footer {
-  background-color: var(--text-dark);
+  background-color: var(--secondary-brown);
   padding: 2.25rem 2rem;
   text-align: center;
 }
@@ -9,6 +9,14 @@
 .footer-content {
   max-width: 1100px;
   margin: 0 auto;
+}
+
+.footer-logo {
+  height: 8vh;
+  padding: 0.2rem;
+  margin-bottom: 0.5rem;
+  background-color: var(--background-white);
+  border-radius: 100%;
 }
 
 .footer-brand {

@@ -1,0 +1,36 @@
+.modal-overlay {
+  background: rgba(141, 137, 133, 0.75);
+  backdrop-filter: blur(1.5px);
+}
+
+.modal-card {
+  background: var(--primary-brown);
+  border-radius: 12px;
+  min-width: 400px;
+  width: fit-content;
+  padding: 0;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.modal-close-btn {
+  top: 15px;
+  right: 15px;
+  background: transparent;
+  transition: transform 0.275s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.modal-close-btn:hover {
+  transform: rotate(90deg);
+  background-color: transparent;
+}
+
+.modal-close-icon {
+  fill: var(--primary-brown);
+  width: 28px;
+  height: 28px;
+}
+
+.modal-close-icon:hover {
+  fill: var(--secondary-brown);
+}

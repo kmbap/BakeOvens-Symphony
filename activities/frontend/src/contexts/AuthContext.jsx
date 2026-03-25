@@ -1,11 +1,13 @@
-import { createContext, useContext, useState, useEffect } from "react";
+import { createContext, useContext, useState, useEffect, useMemo } from "react";
 import { authService } from "../services/authService";
+import { useNavigate } from "react-router-dom";
 
 const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const currentUser = authService.getCurrentUser();
@@ -18,7 +20,11 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (credentials) => {
     const data = await authService.login(credentials);
-    setUser(data.user);
+    setUser({
+      _id: data._id,
+      username: data.username,
+      role: data.role,
+    });
     return data;
   };
 
@@ -29,17 +35,24 @@ export const AuthProvider = ({ children }) => {
 
   const logout = async () => {
     await authService.logout();
+    alert("Successfully logged out!");
     setUser(null);
+    navigate("/");
   };
 
-  const value = {
-    user,
-    login,
-    register,
-    logout,
-    loading,
-    isAuthenticated: !!user,
-  };
+  // Memoize the value to ensure stable reference
+  const value = useMemo(
+    () => ({
+      user,
+      login,
+      register,
+      logout,
+      loading,
+      isAuthenticated: !!user,
+      isAdmin: user?.role === "Admin",
+    }),
+    [user, loading],
+  );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };

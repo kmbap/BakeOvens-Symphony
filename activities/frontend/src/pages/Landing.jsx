@@ -6,11 +6,11 @@ import Footer from "../components/landing/Footer";
 
 export default function Landing() {
   return (
-    <div>
+    <>
       <Header />
       <Hero />
       <Features />
       <Footer />
-    </div>
+    </>
   );
 }

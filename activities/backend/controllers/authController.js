@@ -37,6 +37,8 @@ export const login = async (req, res) => {
         message: "User successfully logged in!",
         _id: user._id,
         username: user.username,
+        email: user.email,
+        role: user.role,
         token,
       });
     } else
@@ -48,4 +50,13 @@ export const login = async (req, res) => {
 
 export const logout = async (req, res) => {
   res.status(200).json({ message: "User logged out successfully!" });
+};
+
+export const getAllUsers = async (req, res) => {
+  try {
+    const users = await User.find().select("_id username email role");
+    res.status(200).json({ data: users });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
 };

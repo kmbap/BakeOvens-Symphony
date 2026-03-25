@@ -1,0 +1,125 @@
+.cart-item {
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  border-bottom: 1px solid var(--border-gray);
+  gap: 15px;
+}
+
+.cart-item-image {
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;
+}
+
+.cart-item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.cart-item-image .no-image {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--light-alternative);
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--secondary-brown);
+  font-family: "Sour Gummy", sans-serif;
+}
+
+.cart-item-details {
+  flex: 1;
+  min-width: 150px;
+}
+
+.cart-item-name {
+  font-size: 16px;
+  margin: 0 0 5px 0;
+  color: var(--primary-blue);
+}
+
+.cart-item-price {
+  font-size: 14px;
+  color: var(--secondary-blue);
+  margin: 0;
+}
+
+.cart-item-quantity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.qty-btn {
+  padding: 0.5rem;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--secondary-brown);
+  background-color: var(--secondary-brown);
+  border-radius: 100%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qty-btn:hover {
+  background-color: transparent;
+  color: var(--secondary-brown);
+}
+
+.qty-value {
+  font-size: 16px;
+  font-weight: 600;
+  min-width: 30px;
+  text-align: center;
+  font-family: "Sour Gummy", sans-serif;
+}
+
+.cart-item-subtotal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 100px;
+}
+
+.subtotal-label {
+  font-size: 12px;
+  color: var(--secondary-blue);
+}
+
+.subtotal-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--primary-blue);
+}
+
+.cart-item-remove {
+  padding: 0;
+  background-color: transparent;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.cart-item-remove svg {
+  margin: 0.1rem;
+  fill: var(--error-red);
+  width: 25px;
+  height: 25px;
+  cursor: pointer;
+}
+
+.cart-item-remove svg:hover {
+  background-color: transparent;
+  fill: var(--hover-red);
+}
+
+.cart-item-remove:hover {
+  background-color: transparent;
+  transform: translateY(-4px);
+}

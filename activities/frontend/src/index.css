@@ -1,18 +1,24 @@
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-family: "Funnel Sans", sans-serif;
   line-height: 1.5;
   font-weight: 400;
 
   /* Theme Colors */
-  --primary-blue: #1e90ff;
-  --secondary-green: #10b981;
+  --primary-blue: #012b3b;
+  --secondary-blue: #596f7c;
+  --primary-brown: #714423;
+  --secondary-brown: #97704f;
+  --light-alternative: #ead7c6;
   --background-white: #ffffff;
-  --text-dark: #1f2937;
-  --text-light: #6b7280;
+  --text-blue-dark: #000e1b;
+  --text-blue-light: #596f7c;
+  --text-brown-dark: #714423;
+  --text-brown-light: #97704f;
   --border-gray: #d1d5db;
-  --error-red: #ef4444;
-  --hover-blue: #1d4ed8;
-  --hover-green: #059669;
+  --error-red: #ca0d0a;
+  --hover-red: #bf0a07;
+  --hover-blue: #596f7c;
+  --hover-brown: #97704f;
 
   color: var(--text-dark);
   background-color: var(--background-white);
@@ -49,6 +55,7 @@ body {
 
 #root {
   width: 100%;
+  padding: 0;
 }
 
 h1 {
