@@ -8,6 +8,7 @@ import CheckoutPage from "./CheckoutPage";
 
 export default function CartSummary() {
   const { totalItems, totalPrice, cartItems } = useCart();
+  const navigate = useNavigate();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const openModal = () => setIsModalOpen(true);
